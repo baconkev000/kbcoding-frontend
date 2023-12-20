@@ -4,6 +4,7 @@ import { Observable, of } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
 import { ProjectType } from '../types/project-type';
 import { Project } from '../types/project';
+import { APIProject } from '../types/api-project';
 
 @Injectable({
   providedIn: 'root'
@@ -31,6 +32,16 @@ export class ApiService {
   getProjectById(id:number): Observable<Project> {
     let url: string = this.base_url + 'projects/' + id;
     return this.http.get<Project>(url).pipe(
+      tap(_ => this.log("fetched project by id")),
+      catchError(this.handleError<Project>('getProject', ))
+    )
+  }
+
+  postProject(project:APIProject): Observable<Project> {
+    console.log("service valid", project)
+    let url: string = this.base_url + 'projects/';
+    console.log("service valid", url)
+    return this.http.post<Project>(url, project).pipe(
       tap(_ => this.log("fetched project by id")),
       catchError(this.handleError<Project>('getProject', ))
     )
