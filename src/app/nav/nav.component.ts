@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-nav',
@@ -8,16 +9,26 @@ import { Component } from '@angular/core';
 export class NavComponent {
   links = [
     {
-      name: 'Projects',
+      name: 'Portfolio',
       url: 'projects',
+      external: false,
     },
     {
-      name: 'Add a Project',
-      url: 'add-project',
+      name: 'About Me',
+      url: 'about',
+      external: false,
     },
     {
-      name: 'Login',
-      url: '#',
-    }
-  ]
+      name: 'Resume',
+      url: '/assets/docs/KevinBaconResume.pdf',
+      external: true,
+    },
+  ];
+
+  constructor(public router: Router) {}
+
+  isActive(url: string): boolean {
+    const path = this.router.url.split('?')[0];
+    return path === `/${url}` || path.startsWith(`/${url}/`);
+  }
 }
