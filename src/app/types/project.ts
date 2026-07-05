@@ -12,6 +12,7 @@ export interface Project {
     description: string,
     project_type: number,
     project_type_name?: string,
+    project_type_color?: string,
     display_mode?: 'media' | 'web_game',
     game_url?: string,
     tags?: string[],

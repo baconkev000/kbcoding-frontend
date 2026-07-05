@@ -23,12 +23,7 @@
 
             <div class="grid grid-cols-3 gap-x-4 items-start pt-6">
                 <div class="col-span-2">
-                    <div class="text-2xl py-4 font-semibold">{{ project.title }}</div>
-                    <div class="bg-l-grey p-8">
-                        <div class="py-4 text-xl font-semibold">Overview</div>
-                        <p class="whitespace-pre-wrap">{{ project.overview }}</p>
-                        <p *ngIf="!project.overview">There is no overview for this project.</p>
-                    </div>
+                    <ng-container *ngTemplateOutlet="projectContent"></ng-container>
                 </div>
                 <div class="col-span-1 py-4 project-meta">
                     <ng-container *ngTemplateOutlet="platformTech"></ng-container>
@@ -37,10 +32,10 @@
         </div>
 
         <div *ngIf="!isWebGame && project.media.length > 0" class="h-auto pt-8">
-            <div class="grid grid-cols-3 h-auto gap-4">
+            <div class="grid grid-cols-3 gap-4 items-stretch">
                 <div class="col-span-2 rounded-lg">
-                    <div id="project-carousel" class="relative w-full bg-md-grey rounded-lg overflow-hidden">
-                        <div class="relative h-56 md:h-96 flex items-center justify-center">
+                    <div id="project-carousel" class="media-panel relative w-full h-96 bg-md-grey rounded-lg overflow-hidden">
+                        <div class="relative h-full flex items-center justify-center">
                             <ng-container *ngIf="currentMedia as media">
                                 <ng-container *ngIf="isVideoMedia(media); else imageSlide">
                                     <button
@@ -100,8 +95,8 @@
                                 type="button"
                                 *ngFor="let media of project.media; let i = index"
                                 class="w-3 h-3 rounded-full"
-                                [class.bg-a-yellow]="currentMediaIndex === i"
                                 [class.bg-lighter-grey]="currentMediaIndex !== i"
+                                [ngStyle]="currentMediaIndex === i ? {'background-color': sectionColor} : {}"
                                 [attr.aria-label]="'Slide ' + (i + 1)"
                                 (click)="updateCurrentMedia(i)"
                             ></button>
@@ -135,14 +130,14 @@
                     </div>
                 </div>
 
-                <div class="bg-md-grey h-auto rounded-lg p-4">
-                    <div class="grid grid-cols-2 gap-4 overflow-y-auto max-h-96">
+                <div class="col-span-1 bg-md-grey rounded-lg p-4 h-96 flex flex-col">
+                    <div class="media-gallery grid grid-cols-2 gap-4 overflow-y-auto flex-1 min-h-0">
                         <button
                             type="button"
                             *ngFor="let media of project.media; let i = index"
                             class="rounded-lg border-2 w-full flex items-center cursor-pointer p-1"
-                            [class.border-a-yellow]="currentMediaIndex === i"
                             [class.border-a-purple]="currentMediaIndex !== i"
+                            [ngStyle]="currentMediaIndex === i ? {'border-color': sectionColor} : {}"
                             (click)="updateCurrentMedia(i)"
                         >
                             <div *ngIf="isVideoMedia(media); else imageThumb" class="relative w-full">
@@ -187,12 +182,7 @@
 
             <div class="grid grid-cols-3 gap-x-4 items-start pt-6">
                 <div class="col-span-2">
-                    <div class="text-2xl py-4 font-semibold">{{ project.title }}</div>
-                    <div class="bg-l-grey p-8">
-                        <div class="py-4 text-xl font-semibold">Overview</div>
-                        <p class="whitespace-pre-wrap">{{ project.overview }}</p>
-                        <p *ngIf="!project.overview">There is no overview for this project.</p>
-                    </div>
+                    <ng-container *ngTemplateOutlet="projectContent"></ng-container>
                 </div>
                 <div class="col-span-1 py-4 project-meta">
                     <ng-container *ngTemplateOutlet="platformTech"></ng-container>
@@ -203,12 +193,7 @@
         <div *ngIf="!isWebGame && project.media.length === 0" class="pt-8">
             <div class="grid grid-cols-3 gap-x-4 items-start">
                 <div class="col-span-2">
-                    <div class="text-2xl py-4 font-semibold">{{ project.title }}</div>
-                    <div class="bg-l-grey p-8">
-                        <div class="py-4 text-xl font-semibold">Overview</div>
-                        <p class="whitespace-pre-wrap">{{ project.overview }}</p>
-                        <p *ngIf="!project.overview">There is no overview for this project.</p>
-                    </div>
+                    <ng-container *ngTemplateOutlet="projectContent"></ng-container>
                 </div>
                 <div class="col-span-1 py-4 project-meta">
                     <ng-container *ngTemplateOutlet="platformTech"></ng-container>
@@ -216,26 +201,44 @@
             </div>
         </div>
 
+        <ng-template #projectContent>
+            <div class="text-2xl py-4 font-semibold" [ngStyle]="{'color': sectionColor}">
+                <a *ngIf="project.project_url; else plainTitle" class="project-link" [href]="project.project_url" target="_blank" rel="noopener noreferrer" [ngStyle]="{'color': sectionColor}">{{ project.title }}</a>
+                <ng-template #plainTitle>{{ project.title }}</ng-template>
+            </div>
+            <div class="bg-l-grey p-8">
+                <div class="py-4 text-xl font-semibold" [ngStyle]="{'color': sectionColor}">Overview</div>
+                <p class="whitespace-pre-wrap" *ngIf="project.overview">{{ project.overview }}</p>
+                <p *ngIf="!project.overview">There is no overview for this project.</p>
+                <ng-container *ngIf="project.description">
+                    <div class="pt-6 text-xl font-semibold" [ngStyle]="{'color': sectionColor}">Description</div>
+                    <p class="whitespace-pre-wrap">{{ project.description }}</p>
+                </ng-container>
+            </div>
+        </ng-template>
+
         <ng-template #platformTech>
             <div class="space-y-4">
-                <div *ngIf="project.tags?.length">
-                    <div class="text-lg font-semibold">Tags</div>
-                    <div class="space-y-1">
-                        <div *ngFor="let item of project.tags">{{ item }}</div>
-                    </div>
-                </div>
                 <ng-container *ngIf="showPlatformTech">
                     <div *ngIf="project.platform">
-                        <div class="text-lg font-semibold">Platform</div>
+                        <div class="text-lg font-semibold" [ngStyle]="{'color': sectionColor}">Platform</div>
                         <div>{{ project.platform }}</div>
                     </div>
                     <div *ngIf="project.tech?.length">
-                        <div class="text-lg font-semibold">Tech</div>
+                        <div class="text-lg font-semibold" [ngStyle]="{'color': sectionColor}">Tech</div>
                         <div class="space-y-1">
                             <div *ngFor="let item of project.tech">{{ item }}</div>
                         </div>
                     </div>
                 </ng-container>
+                <div *ngIf="project.project_url">
+                    <div class="text-lg font-semibold" [ngStyle]="{'color': sectionColor}">URL</div>
+                    <a class="project-link break-all" [href]="project.project_url" target="_blank" rel="noopener noreferrer" [ngStyle]="{'color': sectionColor}">{{ project.project_url }}</a>
+                </div>
+                <div *ngIf="project.github_url">
+                    <div class="text-lg font-semibold" [ngStyle]="{'color': sectionColor}">GitHub</div>
+                    <a class="project-link break-all" [href]="project.github_url" target="_blank" rel="noopener noreferrer" [ngStyle]="{'color': sectionColor}">{{ project.github_url }}</a>
+                </div>
             </div>
         </ng-template>
     </div>

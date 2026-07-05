@@ -58,6 +58,10 @@ export class ProjectDetailComponent implements OnInit {
     return this.sanitizer.bypassSecurityTrustResourceUrl(this.project.game_url);
   }
 
+  get sectionColor(): string {
+    return this.project?.project_type_color || '#EED17A';
+  }
+
   get portfolioQueryParams(): { currentType: number } | null {
     if (!this.project?.project_type) {
       return null;
