@@ -11,9 +11,14 @@
       <div class="about-summary">
         <div class="add-indent code-line">
           <p class="ap-1">
-            Hi, my name is Kevin Bacon and I'm a Senior Full Stack Software Engineer based in
-            <app-member-access [members]="['Salt Lake City Utah']"></app-member-access>.
-            I enjoy building products from idea → architecture → deployment, creating scalable web and mobile applications that solve real problems for real people. Whether I'm leading development on a startup, designing APIs, or refining user experiences, I'm driven by the challenge of turning complex ideas into simple, polished software.
+            Senior Full Stack Software Engineer and product-focused technical builder based in
+            <app-member-access [members]="['Salt.Lake.City.Utah()']"></app-member-access>.
+          </p>
+          <p class="ap-2">
+            I specialize in designing, architecting, and delivering scalable web and mobile applications from initial concept through production. With 9+ years of experience across startup and enterprise environments, I have built systems used by thousands of users while owning technical decisions across application architecture, backend services, frontend experiences, cloud infrastructure, and deployment.
+          </p>
+          <p class="ap-3">
+            My work focuses on full-stack engineering, AI-powered applications, and building products that bridge technical complexity with real-world business needs. I have experience developing intelligent applications using modern AI technologies, designing efficient workflows around large language models, and integrating AI capabilities into user-facing products.
           </p>
         </div>
 
@@ -27,16 +32,22 @@
               <span class="tertiary-accent-color">{{ experience.years }}</span><span class="dot">,</span>
             </p>
             <p>
-              <span class="secondary-accent-color">specialties: </span><span class="accent-color">[</span>
+              <span class="secondary-accent-color">expertise: </span><span class="accent-color">[</span>
             </p>
             <div class="add-indent code-line">
-              <p *ngFor="let specialty of experience.specialties; let last = last">
-                <span class="quinary-accent-color">&quot;{{ specialty }}&quot;</span><span *ngIf="!last" class="dot">,</span>
+              <p *ngFor="let item of experience.expertise; let last = last">
+                <span class="quinary-accent-color">&quot;{{ item }}&quot;</span><span *ngIf="!last" class="dot">,</span>
               </p>
             </div>
             <p><span class="accent-color">]</span></p>
           </div>
           <p><span class="accent-color">&#125;</span></p>
+        </div>
+
+        <div class="add-indent code-line">
+          <p class="ap-4">
+            Throughout my career, I have taken ownership of projects from idea to execution — defining technical direction, making architectural decisions, collaborating with stakeholders, and delivering reliable software in fast-moving environments.
+          </p>
         </div>
 
         <p>
@@ -48,19 +59,11 @@
         </p>
 
         <div class="add-indent code-line">
-          <p class="ap-2">
-            When I'm away from the keyboard, you'll usually find me somewhere in that list. I've always believed that creativity isn't limited to software—it shows up in art, music, design, business, and just about anything worth building.
-          </p>
-          <p class="ap-3">
-            <span class="quaternary-accent-color">
-              # I love solving difficult problems.
-            </span>
-          </p>
           <p class="ap-4">
-            Programming has become my favorite medium because it combines creativity with logic. There's something incredibly satisfying about taking an abstract idea and transforming it into a product that people can actually use. That same mindset carries into everything I build: continuous learning, thoughtful design, attention to detail, and an obsession with improving a little every day.
+            Outside of software, I enjoy golf, basketball, weight training, music, art, and exploring new technologies. I approach engineering with the same mindset I bring to everything I build: curiosity, creativity, and a commitment to continuous improvement.
           </p>
           <p>
-            This site is a collection of the projects, experiments, startups, and ideas I've brought to life along the way. It's only a snapshot of who I am—but hopefully it gives you a sense of how I think, what I enjoy creating, and why I love building software.
+            This site showcases the applications, experiments, and products I have built throughout my career — a collection of work that reflects my approach to solving problems and creating impactful software.
           </p>
         </div>
       </div>
