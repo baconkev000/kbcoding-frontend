@@ -48,24 +48,23 @@ export const SKILLS_LIST: SkillsList = {
 };
 
 export const ABOUT_HOBBIES = [
-  'basketball',
   'golf',
-  'bowling',
-  'weight_lifting',
+  'basketball',
+  'weight_training',
+  'music',
   'art',
-  'playing_bass_guitar',
-  'coding',
-  'learning',
-  '...',
+  'exploring_new_technologies',
 ];
 
 export const ABOUT_EXPERIENCE = {
-  years: '10+',
-  specialties: [
-    'Full Stack Development',
-    'Product Architecture',
-    'AI Applications',
-    'Web & Mobile',
-    'Startup Engineering',
+  years: '9+',
+  expertise: [
+    'Full Stack Application Development',
+    'Software Architecture',
+    'AI Application Development',
+    'API Design & Backend Systems',
+    'Web & Mobile Platforms',
+    'Cloud Infrastructure & Deployment',
+    'Startup Product Development',
   ],
 };
